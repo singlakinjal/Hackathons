@@ -1,0 +1,73 @@
+{
+  "name": "Scan",
+  "type": "object",
+  "properties": {
+    "image_url": {
+      "type": "string",
+      "description": "URL of the uploaded medicine image"
+    },
+    "extracted_text": {
+      "type": "string",
+      "description": "OCR extracted text from the image"
+    },
+    "detected_name": {
+      "type": "string",
+      "description": "Detected medicine name from OCR"
+    },
+    "match_found": {
+      "type": "boolean",
+      "description": "Whether a match was found in database"
+    },
+    "confidence_score": {
+      "type": "number",
+      "description": "Confidence score of the match (0-1)"
+    },
+    "matched_medicine_id": {
+      "type": "string",
+      "description": "ID of the matched medicine from database"
+    },
+    "potential_matches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "medicine_id": {
+            "type": "string"
+          },
+          "similarity_score": {
+            "type": "number"
+          },
+          "brand_name": {
+            "type": "string"
+          },
+          "generic_name": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "List of potential matches with similarity scores"
+    },
+    "counterfeit_risk": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "unknown"
+      ],
+      "default": "unknown",
+      "description": "Risk level of being counterfeit"
+    },
+    "warning_flags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of warning indicators"
+    }
+  },
+  "required": [
+    "image_url",
+    "extracted_text"
+  ]
+}

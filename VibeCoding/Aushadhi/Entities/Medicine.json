@@ -1,0 +1,66 @@
+{
+  "name": "Medicine",
+  "type": "object",
+  "properties": {
+    "brand_name": {
+      "type": "string",
+      "description": "Brand name of the medicine"
+    },
+    "generic_name": {
+      "type": "string",
+      "description": "Generic/scientific name of the medicine"
+    },
+    "manufacturer": {
+      "type": "string",
+      "description": "Manufacturer company name"
+    },
+    "composition": {
+      "type": "string",
+      "description": "Active ingredients and composition"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "antibiotic",
+        "painkiller",
+        "antacid",
+        "vitamin",
+        "cardiac",
+        "diabetes",
+        "blood_pressure",
+        "antihistamine",
+        "antifungal",
+        "other"
+      ],
+      "description": "Medicine category"
+    },
+    "dosage_form": {
+      "type": "string",
+      "enum": [
+        "tablet",
+        "capsule",
+        "syrup",
+        "injection",
+        "cream",
+        "drops",
+        "inhaler",
+        "other"
+      ],
+      "description": "Form of the medicine"
+    },
+    "strength": {
+      "type": "string",
+      "description": "Strength/dosage information"
+    },
+    "verified": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether this is a verified authentic medicine"
+    }
+  },
+  "required": [
+    "brand_name",
+    "generic_name",
+    "manufacturer"
+  ]
+}
